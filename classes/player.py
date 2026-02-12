@@ -1,4 +1,5 @@
 # Class for each player on the table, including the dealer 
+import utils
 
 class Player():
     def __init__(self, reserve : int, bet : int) -> None:
@@ -27,5 +28,20 @@ class Player():
             list: list of each card in the player hand
         """
         return self.hand
+    
+    def play(self, dealer_card : str, role : str) -> str :
+        if role == 'player' :
+            value_hand = utils.value_hand(self.hand)
+            if value_hand >= 18 :
+                return 'Stand'
+            else :
+                return 'Hit'
+        
+        elif role == 'dealer':
+            value_hand = utils.value_hand(self.hand)
+            if value_hand >= 17 :
+                return 'Stand'
+            else :
+                return 'Hit'
     
 
