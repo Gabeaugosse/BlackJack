@@ -2,7 +2,7 @@
 
 class Player():
     def __init__(self, reserve : int, bet : int) -> None:
-        """ Initialization
+        """Initialization
 
         Args:
             reserve (int): How much money left the guy have (+ inf for the dealer)
@@ -19,5 +19,13 @@ class Player():
             card (str): card to be added
         """
         self.hand.append(card)
+    
+    def get_hand(self) -> list :
+        """Get the hand for the player
+
+        Returns:
+            list: list of each card in the player hand
+        """
+        return self.hand
     
 
